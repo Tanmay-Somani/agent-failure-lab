@@ -13,4 +13,4 @@ services:
       - key: SIMULATION_PACE_SECONDS
         value: "0.18"
       - key: CORS_ORIGINS
-        value: https://agent-failure-lab.vercel.app,http://localhost:3000
+        value: https://agent-failure-lab-tanmaysomanis-projects.vercel.app,http://localhost:3000
