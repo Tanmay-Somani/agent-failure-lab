@@ -11,6 +11,8 @@ export function EmptyState({
   actionLabel,
   actionHref,
   onAction,
+  secondaryActionLabel,
+  secondaryActionHref,
 }: {
   icon: LucideIcon;
   title: string;
@@ -18,6 +20,8 @@ export function EmptyState({
   actionLabel?: string;
   actionHref?: string;
   onAction?: () => void;
+  secondaryActionLabel?: string;
+  secondaryActionHref?: string;
 }) {
   return (
     <div className="panel flex flex-col items-center justify-center px-6 py-16 text-center">
@@ -41,6 +45,14 @@ export function EmptyState({
         >
           {actionLabel} <ArrowRight size={15} />
         </button>
+      )}
+      {secondaryActionLabel && secondaryActionHref && (
+        <Link
+          href={secondaryActionHref}
+          className="mono mt-4 text-[11px] text-text-secondary hover:text-text-primary"
+        >
+          {secondaryActionLabel}
+        </Link>
       )}
     </div>
   );

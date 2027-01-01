@@ -7,6 +7,8 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
+    # Free-plan SQLite lives on an ephemeral filesystem; avoid wiping runs on unrelated commits.
+    autoDeployTrigger: 'off'
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.8

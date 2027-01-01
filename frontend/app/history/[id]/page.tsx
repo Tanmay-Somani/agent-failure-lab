@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, FlaskConical, Rewind } from "lucide-react";
-import { api, formatDuration, formatTimestamp } from "@/lib/api";
+import { ApiError, api, formatDuration, formatTimestamp } from "@/lib/api";
 import { buildGraphFromEvents } from "@/lib/graph";
 import { ExecutionGraph } from "@/components/graph/ExecutionGraph";
 import { EventTimeline } from "@/components/simulation/EventTimeline";
@@ -37,7 +37,15 @@ export default function SimulationDetailPage() {
         setSimulation(detail);
         setScenarios(catalog.scenarios);
       })
-      .catch((err) => setError(err instanceof Error ? err.message : "Simulation not found."))
+      .catch((err) => {
+        if (err instanceof ApiError && err.status === 404) {
+          setError(
+            "This run no longer exists on the backend. The free Render service has an ephemeral filesystem, so saved runs are cleared whenever it redeploys or wakes from idle. Start a new simulation in the Lab to inspect a live run.",
+          );
+        } else {
+          setError(err instanceof Error ? err.message : "Simulation not found.");
+        }
+      })
       .finally(() => setLoading(false));
   }, [id]);
 
@@ -63,10 +71,12 @@ export default function SimulationDetailPage() {
       <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-10">
         <EmptyState
           icon={FlaskConical}
-          title="Simulation unavailable"
+          title="Run not found on the backend"
           description={error ?? "The requested simulation does not exist or could not be loaded."}
           actionLabel="Back to history"
           actionHref="/history"
+          secondaryActionLabel="Run a new simulation in the Lab →"
+          secondaryActionHref="/lab"
         />
       </div>
     );
