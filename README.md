@@ -1,5 +1,10 @@
 # Agent Failure Lab
 
+[![Agent Failure Lab launch video](brag-output/brag.jpg)](brag-output/brag.mp4)
+
+> Break agents on purpose. Read the trail.  
+> [Watch the 20s launch video](brag-output/brag.mp4) · [Live app](https://agent-failure-lab-ruddy.vercel.app)
+
 An interactive platform for simulating, visualising, and analysing AI agent failures. Deterministic Python simulations generate structured execution events in real time (SSE), which the Next.js frontend renders as a live execution graph, node inspector, event timeline, analytics, and replayable run history.
 
 > **Scope:** This platform uses deterministic, controlled simulations to demonstrate agent reliability concepts. It does not currently benchmark real foundation models or claim to reproduce the behaviour of a specific commercial AI model. No paid LLM APIs, inference services, or GPUs are required.

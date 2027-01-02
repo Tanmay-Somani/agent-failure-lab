@@ -27,3 +27,8 @@ node_modules/
 
 # brag intermediates
 brag-output/work/
+
+# Local agent/skill artifacts
+.opencode/
+.agents/
+skills-lock.json
