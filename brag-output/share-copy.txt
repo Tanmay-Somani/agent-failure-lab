@@ -1,0 +1,1 @@
+﻿I built Agent Failure Lab — a deterministic sandbox that runs AI agents through failure scenarios (tool errors, bad instructions, missing info, permission violations, false success) and shows the exact event trail. Same seed, same run. https://agent-failure-lab-ruddy.vercel.app
