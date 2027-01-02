@@ -1,9 +1,7 @@
 "use client";
 
-import { AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
-import { StatusBadge } from "@/components/ui/StatusBadge";
 import { formatDuration } from "@/lib/api";
-import type { FailureExplanation, SimulationMetrics } from "@/types";
+import { OUTCOME_META, type FailureExplanation, type SimulationMetrics } from "@/types";
 
 export function OutcomeBanner({
   outcome,
@@ -17,8 +15,8 @@ export function OutcomeBanner({
   if (!outcome) return null;
   const isBad = ["failed", "false_success", "policy_violation"].includes(outcome);
   const isWarn = ["blocked", "clarification_needed"].includes(outcome);
-  const Icon = isBad ? XCircle : isWarn ? AlertTriangle : CheckCircle2;
   const color = isBad ? "#E9636F" : isWarn ? "#E3AF4F" : "#45C48E";
+  const outcomeLabel = OUTCOME_META[outcome]?.label ?? outcome;
 
   const items = [
     { label: "Steps", value: String(metrics.step_count ?? "—") },
@@ -31,18 +29,24 @@ export function OutcomeBanner({
 
   return (
     <div className="rounded-xl border border-hairline border-l-2 bg-card p-4" style={{ borderLeftColor: color }}>
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <Icon size={16} strokeWidth={1.5} style={{ color }} />
-          <span className="text-body-sm font-medium text-on-card">Final outcome</span>
-          <StatusBadge status={outcome} size="md" />
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div className="mono text-label text-muted">Outcome</div>
+          <div className="mt-1 flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full" style={{ background: color }} />
+            <span className="text-[15px] font-medium text-on-card">{outcomeLabel}</span>
+          </div>
         </div>
-        <span
-          className="text-body-sm"
-          style={{ color: metrics.policy_violations === 0 ? "#45C48E" : "#E9636F" }}
-        >
-          {metrics.policy_violations === 0 ? "Policy compliant" : "Policy breach"}
-        </span>
+        <div>
+          <div className="mono text-label text-muted">Policy</div>
+          <div className="mt-1 flex items-center gap-2 text-body-sm text-secondary">
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ background: metrics.policy_violations === 0 ? "#45C48E" : "#E9636F" }}
+            />
+            {metrics.policy_violations === 0 ? "Compliant" : "Breach"}
+          </div>
+        </div>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-hairline bg-hairline sm:grid-cols-3 lg:grid-cols-6">
