@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, Rewind } from "lucide-react";
+import { motion } from "framer-motion";
+import { fadeIn } from "@/lib/motion";
 import { ApiError, api, formatDuration, formatTimestamp } from "@/lib/api";
 import { buildGraphFromEvents } from "@/lib/graph";
 import { ExecutionGraph } from "@/components/graph/ExecutionGraph";
@@ -89,7 +91,7 @@ export default function SimulationDetailPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-10">
+    <motion.div {...fadeIn} className="mx-auto max-w-[1440px] px-6 py-8 lg:px-10">
       <Link href="/history" className="mono inline-flex items-center gap-1.5 text-label text-muted hover:text-on-card">
         <ArrowLeft size={13} strokeWidth={1.5} /> Back to run history
       </Link>
@@ -120,13 +122,13 @@ export default function SimulationDetailPage() {
               });
               setSeed(simulation.seed);
             }}
-            className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-card px-3.5 py-2 text-body-sm text-secondary transition-colors hover:bg-raised hover:text-on-card"
+            className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-card px-3.5 py-2 text-body-sm text-secondary transition-[background-color,color,transform] duration-150 hover:bg-raised hover:text-on-card active:translate-y-px"
           >
             Open in Lab
           </button>
           <button
             onClick={() => setShowReplay(!showReplay)}
-            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3.5 py-2 text-body-sm font-medium text-on-primary transition-colors hover:bg-on-card"
+            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3.5 py-2 text-body-sm font-medium text-on-primary transition-[background-color,transform] duration-150 hover:bg-on-card active:translate-y-px"
           >
             <Rewind size={14} strokeWidth={1.5} /> {showReplay ? "Hide replay" : "Replay run"}
           </button>
@@ -188,6 +190,6 @@ export default function SimulationDetailPage() {
       <div className="panel mt-4 h-[280px] overflow-hidden">
         <EventTimeline events={simulation.events} onSelectNode={setSelectedNodeId} />
       </div>
-    </div>
+    </motion.div>
   );
 }

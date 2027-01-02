@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
+import { fadeIn } from "@/lib/motion";
 import { Pause, Play, RotateCcw, Rewind } from "lucide-react";
 import { api } from "@/lib/api";
 import { buildGraphFromEvents } from "@/lib/graph";
@@ -86,7 +87,7 @@ export default function LabPage() {
   const activeStream = store.streamMode !== "idle";
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }} className="flex h-screen flex-col overflow-hidden">
+    <motion.div {...fadeIn} className="flex h-screen flex-col overflow-hidden">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-surface px-5 py-3">
         <div className="flex items-center gap-3">
           <div>

@@ -97,7 +97,7 @@ export function NodeInspector({
               <button
                 key={event.event_id}
                 onClick={() => onSelectEvent?.(event)}
-                className="flex w-full items-center gap-2 rounded-sm border border-hairline bg-background px-2.5 py-2 text-left transition-colors hover:bg-raised"
+                className="flex w-full items-center gap-2 rounded-sm border border-hairline bg-background px-2.5 py-2 text-left transition-colors duration-150 hover:bg-raised"
               >
                 <span className="mono text-label text-muted">{String(event.sequence_number).padStart(4, "0")}</span>
                 <span className="mono min-w-0 flex-1 truncate text-label text-on-card">{event.event_type}</span>

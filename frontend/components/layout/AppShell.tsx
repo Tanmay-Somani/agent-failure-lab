@@ -29,7 +29,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               onClick={() => setCollapsed(false)}
               aria-label="Open navigation"
-              className="rounded-md border border-hairline p-2 text-secondary transition-colors hover:text-on-card"
+              className="rounded-md border border-hairline p-2 text-secondary transition-colors duration-150 hover:bg-card hover:text-on-card active:translate-y-px"
             >
               <Menu size={16} strokeWidth={1.5} />
             </button>
@@ -45,7 +45,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {health.message ?? "check that the FastAPI service is running and NEXT_PUBLIC_API_URL is configured"}
               </span>
             </div>
-            <button onClick={() => setDismissed(true)} aria-label="Dismiss alert" className="text-muted hover:text-on-card">
+            <button
+              onClick={() => setDismissed(true)}
+              aria-label="Dismiss alert"
+              className="rounded-sm p-1 text-muted transition-colors duration-150 hover:bg-raised hover:text-on-card"
+            >
               <X size={14} strokeWidth={1.5} />
             </button>
           </div>

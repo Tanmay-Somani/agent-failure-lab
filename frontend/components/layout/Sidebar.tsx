@@ -43,7 +43,7 @@ export function Sidebar({
         <button
           onClick={onToggle}
           aria-label="Collapse navigation"
-          className="hidden shrink-0 rounded-md border border-hairline p-2 text-muted transition-colors hover:text-on-card lg:inline-flex"
+          className="hidden shrink-0 rounded-md border border-hairline p-2 text-muted transition-colors duration-150 hover:bg-card hover:text-on-card active:translate-y-px lg:inline-flex"
         >
           <PanelLeftClose size={16} strokeWidth={1.5} />
         </button>
@@ -61,7 +61,7 @@ export function Sidebar({
               href={href}
               onClick={() => setMobileOpen(false)}
               aria-current={active ? "page" : undefined}
-              className={`flex h-9 items-center gap-3 rounded-md px-3 text-body-sm transition-colors ${
+              className={`flex h-9 items-center gap-3 rounded-md px-3 text-body-sm transition-[background-color,color] duration-150 ${
                 active
                   ? "bg-raised font-medium text-on-card"
                   : "text-secondary hover:bg-card hover:text-on-card"

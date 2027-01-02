@@ -45,7 +45,7 @@ export function EventTimeline({
             <button
               key={key}
               onClick={() => setFilter(key)}
-              className={`rounded-sm border px-2.5 py-1 text-label transition-colors ${
+              className={`rounded-sm border px-2.5 py-1 text-label transition-[background-color,border-color,color] duration-150 ${
                 filter === key
                   ? "border-hairline bg-raised text-on-card"
                   : "border-transparent text-muted hover:bg-card hover:text-on-card"
@@ -67,7 +67,7 @@ export function EventTimeline({
               <button
                 key={event.event_id}
                 onClick={() => onSelectNode(event.node_id)}
-                className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors ${
+                className={`flex w-full items-center gap-3 px-3 py-2 text-left transition-colors duration-150 ${
                   highlightedEventId === event.event_id ? "bg-raised" : "bg-background hover:bg-card"
                 }`}
               >

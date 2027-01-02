@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { fadeIn } from "@/lib/motion";
 import {
   Bar,
   BarChart,
@@ -117,7 +118,7 @@ export default function AnalyticsPage() {
   const selectClass = "rounded-md border border-hairline bg-card px-3 py-2 text-body-sm text-on-card outline-none focus:border-accent";
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }} className="mx-auto max-w-[1440px] px-6 py-8 lg:px-10">
+    <motion.div {...fadeIn} className="mx-auto max-w-[1440px] px-6 py-8 lg:px-10">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="mono text-label text-muted">Reliability analytics</div>

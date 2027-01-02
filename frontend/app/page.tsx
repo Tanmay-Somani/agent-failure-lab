@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { easeOut, fadeUp } from "@/lib/motion";
 import { ArrowRight } from "lucide-react";
 import { HeroGraph } from "@/components/graph/HeroGraph";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
@@ -55,11 +56,7 @@ const STAGES = [
   },
 ];
 
-const enter = {
-  initial: { opacity: 0, y: 8 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.22, ease: "easeOut" as const },
-};
+
 
 export default function LandingPage() {
   const [analytics, setAnalytics] = useState<AnalyticsSummary | null>(null);
@@ -81,7 +78,7 @@ export default function LandingPage() {
     <div>
       <section className="mx-auto max-w-[1440px] px-6 py-12 lg:px-10 lg:py-16">
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
-          <motion.div {...enter}>
+          <motion.div {...fadeUp}>
             <div className="mono text-label text-muted">Deterministic agent reliability bench</div>
             <h1 className="mt-4 text-h1 text-on-card">
               Simulate agent failures and read the exact event trail
@@ -93,13 +90,13 @@ export default function LandingPage() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/lab"
-                className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-body-sm font-medium text-on-primary transition-colors hover:bg-on-card"
+                className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-body-sm font-medium text-on-primary transition-[background-color,transform] duration-150 hover:bg-on-card active:translate-y-px"
               >
                 Run a simulation <ArrowRight size={15} strokeWidth={1.5} />
               </Link>
               <Link
                 href="/methodology"
-                className="inline-flex items-center gap-2 rounded-md border border-hairline bg-raised px-4 py-2.5 text-body-sm text-on-card transition-colors hover:bg-card"
+                className="inline-flex items-center gap-2 rounded-md border border-hairline bg-raised px-4 py-2.5 text-body-sm text-on-card transition-[background-color,border-color,transform] duration-150 hover:bg-card hover:border-[#3A4658] active:translate-y-px"
               >
                 Methodology
               </Link>
@@ -107,8 +104,9 @@ export default function LandingPage() {
           </motion.div>
 
           <motion.div
-            {...enter}
-            transition={{ duration: 0.22, delay: 0.06, ease: "easeOut" }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28, delay: 0.08, ease: easeOut }}
           >
             <HeroGraph />
             <p className="mono mt-3 text-label text-muted">
@@ -127,7 +125,7 @@ export default function LandingPage() {
               Each scenario is a controlled experiment with its own state machine, configuration, and event trail.
             </p>
           </div>
-          <Link href="/lab" className="mono inline-flex items-center gap-1.5 text-label text-accent hover:underline">
+          <Link href="/lab" className="mono inline-flex items-center gap-1.5 text-label text-accent transition-opacity duration-150 hover:opacity-80">
             All scenarios <ArrowRight size={13} strokeWidth={1.5} />
           </Link>
         </div>
@@ -170,7 +168,7 @@ export default function LandingPage() {
         <h2 className="mt-2 text-h2 text-on-card">From hypothesis to evidence</h2>
         <div className="mt-6 grid gap-3 md:grid-cols-3">
           {STAGES.map(({ step, title, text }) => (
-            <div key={step} className="panel border-t-2 border-t-hairline p-5">
+            <div key={step} className="panel border-t-2 border-t-hairline p-5 transition-colors duration-150 hover:border-t-[#3A4658]">
               <div className="mono text-label text-muted">{step}</div>
               <h3 className="mt-4 text-[15px] font-medium text-on-card">{title}</h3>
               <p className="mt-2 text-body-sm leading-relaxed text-secondary">{text}</p>
@@ -186,7 +184,7 @@ export default function LandingPage() {
               <div className="mono text-label text-muted">Platform metrics</div>
               <h2 className="mt-1 text-[16px] font-medium text-on-card">Aggregated from persisted simulations</h2>
             </div>
-            <Link href="/analytics" className="mono inline-flex items-center gap-1.5 text-label text-accent hover:underline">
+            <Link href="/analytics" className="mono inline-flex items-center gap-1.5 text-label text-accent transition-opacity duration-150 hover:opacity-80">
               Full analytics <ArrowRight size={13} strokeWidth={1.5} />
             </Link>
           </div>
@@ -217,7 +215,7 @@ export default function LandingPage() {
               </p>
               <Link
                 href="/lab"
-                className="mt-5 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-body-sm font-medium text-on-primary transition-colors hover:bg-on-card"
+                className="mt-5 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-body-sm font-medium text-on-primary transition-[background-color,transform] duration-150 hover:bg-on-card active:translate-y-px"
               >
                 Run your first simulation <ArrowRight size={14} strokeWidth={1.5} />
               </Link>
@@ -236,7 +234,7 @@ export default function LandingPage() {
           </div>
           <Link
             href="/lab"
-            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-body-sm font-medium text-on-primary transition-colors hover:bg-on-card"
+            className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-body-sm font-medium text-on-primary transition-[background-color,transform] duration-150 hover:bg-on-card active:translate-y-px"
           >
             Open Failure Lab <ArrowRight size={15} strokeWidth={1.5} />
           </Link>

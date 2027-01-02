@@ -94,7 +94,7 @@ export function ReplayViewer({
             <>
               <button
                 onClick={() => setPaused(!paused)}
-                className="flex items-center gap-1.5 rounded-md border border-hairline bg-background px-3 py-1.5 text-label text-secondary transition-colors hover:text-on-card"
+                className="flex items-center gap-1.5 rounded-md border border-hairline bg-background px-3 py-1.5 text-label text-secondary transition-colors duration-150 hover:bg-raised hover:text-on-card active:translate-y-px"
               >
                 {paused ? <Play size={12} strokeWidth={1.5} /> : <Pause size={12} strokeWidth={1.5} />} {paused ? "Resume" : "Pause"}
               </button>
@@ -112,7 +112,7 @@ export function ReplayViewer({
           )}
           <button
             onClick={startReplay}
-            className="flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-label font-medium text-on-primary transition-colors hover:bg-on-card"
+            className="flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-label font-medium text-on-primary transition-[background-color,transform] duration-150 hover:bg-on-card active:translate-y-px"
           >
             <Rewind size={12} strokeWidth={1.5} /> {replay ? "Restart replay" : "Start replay"}
           </button>

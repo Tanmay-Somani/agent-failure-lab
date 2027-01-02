@@ -137,7 +137,7 @@ export function ConfigPanel({
                   key={item.type}
                   type="button"
                   onClick={() => selectScenario(item.type as ScenarioType)}
-                  className={`flex w-full items-center gap-2.5 rounded-md border px-3 py-2 text-left transition-colors ${
+                  className={`flex w-full items-center gap-2.5 rounded-md border px-3 py-2 text-left transition-[background-color,border-color,color,transform] duration-150 active:translate-y-px ${
                     active
                       ? "border-hairline bg-raised text-on-card"
                       : "border-transparent bg-background text-secondary hover:bg-card hover:text-on-card"

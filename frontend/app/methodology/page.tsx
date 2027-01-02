@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { fadeIn } from "@/lib/motion";
 import { ArrowRight } from "lucide-react";
 
 const SECTIONS = [
@@ -42,7 +43,7 @@ const SCENARIO_NOTES = [
 
 export default function MethodologyPage() {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }} className="mx-auto max-w-[1100px] px-6 py-8 lg:px-10">
+    <motion.div {...fadeIn} className="mx-auto max-w-[1100px] px-6 py-8 lg:px-10">
       <div>
         <div className="mono text-label text-muted">Methodology</div>
         <h1 className="mt-2 text-h2 text-on-card">How the lab measures agent failures</h1>
@@ -53,7 +54,7 @@ export default function MethodologyPage() {
 
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {SECTIONS.map((section, i) => (
-          <section key={section.id} className="panel p-5">
+          <section key={section.id} className="panel p-5 transition-colors duration-150 hover:border-[#344153]">
             <div className="mono text-label text-muted">{String(i + 1).padStart(2, "0")}</div>
             <h2 className="mt-2 text-[16px] font-medium text-on-card">{section.title}</h2>
             <p className="mt-2 text-body-sm leading-relaxed text-secondary">{section.body}</p>
@@ -79,7 +80,7 @@ export default function MethodologyPage() {
           <h3 className="text-[16px] font-medium text-on-card">Run an experiment</h3>
           <p className="mt-1 text-body-sm text-secondary">Open the lab and inspect the event trail.</p>
         </div>
-        <Link href="/lab" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-body-sm font-medium text-on-primary transition-colors hover:bg-on-card">
+        <Link href="/lab" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-body-sm font-medium text-on-primary transition-[background-color,transform] duration-150 hover:bg-on-card active:translate-y-px">
           Open Failure Lab <ArrowRight size={15} strokeWidth={1.5} />
         </Link>
       </div>

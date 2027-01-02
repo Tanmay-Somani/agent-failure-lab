@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { fadeIn } from "@/lib/motion";
 import { ArrowDown, ArrowUp, ArrowUpRight, Search } from "lucide-react";
 import { api, formatDuration, formatTimestamp } from "@/lib/api";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -63,7 +64,7 @@ export default function HistoryPage() {
   const controlClass = "rounded-md border border-hairline bg-background px-3 py-2 text-body-sm text-on-card outline-none focus:border-accent";
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }} className="mx-auto max-w-[1440px] px-6 py-8 lg:px-10">
+    <motion.div {...fadeIn} className="mx-auto max-w-[1440px] px-6 py-8 lg:px-10">
       <div>
         <div className="mono text-label text-muted">Experiment ledger</div>
         <h1 className="mt-2 text-h2 text-on-card">Run history</h1>
@@ -158,7 +159,7 @@ export default function HistoryPage() {
                     <td className="px-4 py-3 text-right">
                       <Link
                         href={`/history/${item.id}`}
-                        className="inline-flex items-center gap-1.5 text-label text-accent hover:underline"
+                        className="inline-flex items-center gap-1.5 text-label text-accent transition-opacity duration-150 hover:opacity-80"
                       >
                         Inspect <ArrowUpRight size={13} strokeWidth={1.5} />
                       </Link>
@@ -175,8 +176,8 @@ export default function HistoryPage() {
         <div className="mt-4 flex items-center justify-between">
           <span className="mono text-label text-muted">Page {data.page} of {data.total_pages}</span>
           <div className="flex gap-2">
-            <button disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded-md border border-hairline bg-card px-3 py-1.5 text-body-sm text-secondary transition-colors hover:text-on-card disabled:opacity-40">Previous</button>
-            <button disabled={page >= data.total_pages} onClick={() => setPage(page + 1)} className="rounded-md border border-hairline bg-card px-3 py-1.5 text-body-sm text-secondary transition-colors hover:text-on-card disabled:opacity-40">Next</button>
+            <button disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded-md border border-hairline bg-card px-3 py-1.5 text-body-sm text-secondary transition-colors duration-150 hover:bg-raised hover:text-on-card active:translate-y-px disabled:opacity-40 disabled:active:translate-y-0">Previous</button>
+            <button disabled={page >= data.total_pages} onClick={() => setPage(page + 1)} className="rounded-md border border-hairline bg-card px-3 py-1.5 text-body-sm text-secondary transition-colors duration-150 hover:bg-raised hover:text-on-card active:translate-y-px disabled:opacity-40 disabled:active:translate-y-0">Next</button>
           </div>
         </div>
       )}
