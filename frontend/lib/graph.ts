@@ -18,16 +18,16 @@ export type LabNode = Node<LabNodeData, NodeType>;
 export type LabEdge = Edge<{ status: NodeStatus; active: boolean; label?: string }>;
 
 const STATUS_COLOR: Record<NodeStatus, string> = {
-  pending: "#3B4758",
-  running: "#4C8DFF",
-  success: "#36D399",
-  suspicious: "#F5B942",
-  failed: "#FF5364",
-  blocked: "#F5B942",
+  pending: "#7C8798",
+  running: "#6BA3FF",
+  success: "#45C48E",
+  suspicious: "#E3AF4F",
+  failed: "#E9636F",
+  blocked: "#E3AF4F",
 };
 
 export function statusColor(status: NodeStatus): string {
-  return STATUS_COLOR[status] ?? "#4C8DFF";
+  return STATUS_COLOR[status] ?? "#6BA3FF";
 }
 
 function computeLayout(
@@ -134,8 +134,8 @@ export function buildGraphFromEvents(
         opacity: event.sequence_number >= latestSeq - 1 ? 0.95 : 0.55,
       },
       label: event.event_type === "retry" ? `retry ${(event.input as { attempt?: number })?.attempt ?? ""}` : undefined,
-      labelStyle: { fill: "#8995A7", fontSize: 10, fontFamily: "JetBrains Mono, monospace" },
-      labelBgStyle: { fill: "#0D121B", fillOpacity: 0.85 },
+      labelStyle: { fill: "#A3AEBE", fontSize: 10, fontFamily: "Geist Mono, ui-monospace, monospace" },
+      labelBgStyle: { fill: "#10141B", fillOpacity: 0.92 },
       data: { status: event.status, active: event.sequence_number >= latestSeq - 1 },
     });
   }

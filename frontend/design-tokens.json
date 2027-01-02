@@ -1,0 +1,126 @@
+{
+  "theme": {
+    "extend": {
+      "colors": {
+        "surface": "#0b0e13",
+        "background": "#10141b",
+        "card": "#161c26",
+        "raised": "#1e2633",
+        "hairline": "#262f3d",
+        "on-card": "#eceff4",
+        "secondary": "#a3aebe",
+        "muted": "#7c8798",
+        "primary": "#eceff4",
+        "on-primary": "#10141b",
+        "accent": "#6ba3ff",
+        "on-accent": "#0b0e13",
+        "success": "#45c48e",
+        "warning": "#e3af4f",
+        "failure": "#e9636f",
+        "teal": "#5ac5d2",
+        "slate": "#9aa7b8"
+      },
+      "fontFamily": {
+        "h1": [
+          "Geist"
+        ],
+        "h2": [
+          "Geist"
+        ],
+        "h3": [
+          "Geist"
+        ],
+        "body": [
+          "Geist"
+        ],
+        "body-sm": [
+          "Geist"
+        ],
+        "label": [
+          "Geist Mono"
+        ],
+        "metric": [
+          "Geist Mono"
+        ]
+      },
+      "fontSize": {
+        "h1": [
+          "48px",
+          {
+            "lineHeight": "1.1",
+            "letterSpacing": "-0.02em",
+            "fontWeight": "500"
+          }
+        ],
+        "h2": [
+          "26px",
+          {
+            "lineHeight": "1.2",
+            "fontWeight": "500"
+          }
+        ],
+        "h3": [
+          "16px",
+          {
+            "lineHeight": "1.35",
+            "fontWeight": "500"
+          }
+        ],
+        "body": [
+          "14px",
+          {
+            "lineHeight": "1.6",
+            "fontWeight": "400"
+          }
+        ],
+        "body-sm": [
+          "12px",
+          {
+            "lineHeight": "1.5",
+            "fontWeight": "400"
+          }
+        ],
+        "label": [
+          "11px",
+          {
+            "lineHeight": "1.4",
+            "fontWeight": "400"
+          }
+        ],
+        "metric": [
+          "20px",
+          {
+            "lineHeight": "1.2",
+            "fontWeight": "500"
+          }
+        ]
+      },
+      "borderRadius": {
+        "sm": "6px",
+        "md": "8px",
+        "lg": "12px",
+        "xl": "16px"
+      },
+      "spacing": {
+        "1": "4px",
+        "2": "8px",
+        "3": "12px",
+        "4": "16px",
+        "5": "20px",
+        "6": "24px",
+        "8": "32px",
+        "10": "40px",
+        "12": "48px",
+        "16": "64px"
+      },
+      "transitionDuration": {
+        "feedback": "120ms",
+        "enter": "220ms"
+      },
+      "transitionTimingFunction": {
+        "feedback": "ease-out",
+        "enter": "ease-out"
+      }
+    }
+  }
+}

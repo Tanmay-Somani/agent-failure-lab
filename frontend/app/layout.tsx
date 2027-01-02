@@ -8,17 +8,15 @@ const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans", dis
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Agent Failure Lab — AI Agent Reliability & Failure Simulation",
+  title: "Agent Failure Lab — deterministic agent failure simulation",
   description:
-    "An interactive environment for simulating agent failures, examining execution behaviour, and understanding the reliability of AI systems.",
+    "Simulate tool failures, permission breaches, and false success reporting with a deterministic Python engine, execution graphs, and event replay.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="font-sans">
-        <div className="ambient-grid" aria-hidden />
-        <div className="ambient-glow" aria-hidden />
         <AppShell>{children}</AppShell>
       </body>
     </html>

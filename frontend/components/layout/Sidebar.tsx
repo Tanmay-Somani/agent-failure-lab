@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, BarChart3, BookOpen, FlaskConical, History, LayoutDashboard, Menu, X, Radio } from "lucide-react";
+import { Activity, BarChart3, BookOpen, FlaskConical, History, LayoutDashboard, Menu, X } from "lucide-react";
 import { useState } from "react";
 import type { BackendHealth } from "@/hooks/useBackendHealth";
 
@@ -10,7 +10,7 @@ const NAV = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
   { href: "/lab", label: "Failure Lab", icon: FlaskConical },
   { href: "/analytics", label: "Analytics", icon: BarChart3 },
-  { href: "/history", label: "Run History", icon: History },
+  { href: "/history", label: "Run history", icon: History },
   { href: "/methodology", label: "Methodology", icon: BookOpen },
 ];
 
@@ -21,20 +21,17 @@ export function Sidebar({ health }: { health: BackendHealth }) {
   const content = (
     <div className="flex h-full flex-col">
       <Link href="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-3 px-5 py-6">
-        <div className="relative flex h-9 w-9 items-center justify-center rounded-xl border border-blue/40 bg-gradient-to-br from-blue/25 to-cyan/10 shadow-glow">
-          <Activity size={18} className="text-blue" />
-          <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-cyan" />
-        </div>
+        <Activity size={18} strokeWidth={1.5} className="shrink-0 text-on-card" />
         <div>
-          <div className="text-[14px] font-semibold tracking-tight text-text-primary">Agent Failure Lab</div>
-          <div className="mono text-[10px] uppercase tracking-[0.14em] text-text-secondary">Reliability Console</div>
+          <div className="text-[14px] font-medium text-on-card">Agent Failure Lab</div>
+          <div className="mono text-label text-muted">Reliability console</div>
         </div>
       </Link>
 
-      <div className="mx-4 h-px bg-border/80" />
+      <div className="mx-4 h-px bg-hairline" />
 
-      <nav className="mt-5 flex-1 space-y-1 px-3">
-        <div className="mono px-2 pb-2 text-[10px] uppercase tracking-[0.16em] text-text-secondary/70">Workspace</div>
+      <nav className="mt-6 flex-1 space-y-1 px-3" aria-label="Main navigation">
+        <div className="mono px-3 pb-2 text-label text-muted">Workspace</div>
         {NAV.map(({ href, label, icon: Icon }) => {
           const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
           return (
@@ -42,14 +39,14 @@ export function Sidebar({ health }: { health: BackendHealth }) {
               key={href}
               href={href}
               onClick={() => setMobileOpen(false)}
-              className={`group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium transition-all ${
+              aria-current={active ? "page" : undefined}
+              className={`flex h-9 items-center gap-3 rounded-md px-3 text-body-sm transition-colors ${
                 active
-                  ? "bg-blue/10 text-text-primary border border-blue/25"
-                  : "border border-transparent text-text-secondary hover:bg-border/40 hover:text-text-primary"
+                  ? "bg-raised font-medium text-on-card"
+                  : "text-secondary hover:bg-card hover:text-on-card"
               }`}
             >
-              {active && <span className="absolute left-0 top-1/2 h-5 w-0.5 -translate-y-1/2 rounded-r bg-blue" />}
-              <Icon size={16} className={active ? "text-blue" : "text-text-secondary group-hover:text-text-primary"} />
+              <Icon size={16} strokeWidth={1.5} className={active ? "text-on-card" : "text-secondary"} />
               {label}
             </Link>
           );
@@ -57,53 +54,51 @@ export function Sidebar({ health }: { health: BackendHealth }) {
       </nav>
 
       <div className="p-4">
-        <div
-          className={`rounded-xl border p-3.5 ${
-            health.online ? "border-success/25 bg-success/[0.05]" : "border-failure/30 bg-failure/[0.06]"
-          }`}
-        >
-          <div className="flex items-center justify-between">
-            <span className="mono text-[10px] uppercase tracking-[0.14em] text-text-secondary">Backend</span>
-            <span className="flex items-center gap-1.5">
-              <Radio size={12} className={health.online ? "text-success" : "text-failure"} />
-              <span className={`mono text-[11px] font-medium ${health.online ? "text-success" : "text-failure"}`}>
-                {health.loading ? "CHECKING" : health.online ? "ONLINE" : "OFFLINE"}
-              </span>
-            </span>
+        <div className="rounded-md border border-hairline bg-card px-3 py-3">
+          <div className="mono text-label text-muted">Backend</div>
+          <div
+            className={`mt-1 text-body-sm ${
+              health.loading ? "text-secondary" : health.online ? "text-success" : "text-failure"
+            }`}
+          >
+            {health.loading ? "Checking" : health.online ? "Online" : "Offline"}
           </div>
-          <div className="mt-2 flex items-center gap-2 text-[11px] text-text-secondary">
-            <span className={`h-1.5 w-1.5 rounded-full ${health.online ? "bg-success node-pulse" : "bg-failure"}`} />
-            {health.online ? `SQLite connected · v${health.version}` : health.message ?? "Unable to reach API"}
+          <div className="mono mt-1 text-label text-muted">
+            {health.online ? `SQLite · v${health.version}` : health.message ?? "API unreachable"}
           </div>
         </div>
-        <div className="mt-3 px-1 mono text-[10px] text-text-secondary/60">
-          Deterministic simulations · No LLM API
-        </div>
+        <div className="mono mt-3 px-1 text-label text-muted">Deterministic engine · no LLM API</div>
       </div>
     </div>
   );
 
   return (
     <>
-      <aside className="relative z-20 hidden w-[248px] shrink-0 border-r border-border bg-bg-secondary/85 backdrop-blur-xl lg:block">
+      <aside className="relative z-20 hidden w-[248px] shrink-0 border-r border-hairline bg-surface lg:block">
         <div className="sticky top-0 h-screen">{content}</div>
       </aside>
 
-      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-border bg-bg-secondary/95 px-4 backdrop-blur-xl lg:hidden">
+      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-hairline bg-surface px-4 lg:hidden">
         <Link href="/" className="flex items-center gap-2.5">
-          <Activity size={18} className="text-blue" />
-          <span className="text-sm font-semibold">Agent Failure Lab</span>
+          <Activity size={16} strokeWidth={1.5} className="text-on-card" />
+          <span className="text-body-sm font-medium text-on-card">Agent Failure Lab</span>
         </Link>
         <div className="flex items-center gap-3">
-          <span className={`h-2 w-2 rounded-full ${health.online ? "bg-success" : "bg-failure"}`} title="Backend status" />
-          <button onClick={() => setMobileOpen(!mobileOpen)} className="rounded-lg border border-border p-2 text-text-secondary">
-            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+          <span className={`mono text-label ${health.online ? "text-success" : "text-failure"}`}>
+            {health.online ? "Online" : "Offline"}
+          </span>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+            className="rounded-md border border-hairline p-2 text-secondary"
+          >
+            {mobileOpen ? <X size={16} strokeWidth={1.5} /> : <Menu size={16} strokeWidth={1.5} />}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
-        <div className="fixed inset-x-0 top-14 bottom-0 z-40 bg-bg/95 backdrop-blur-xl lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 top-14 z-40 bg-surface lg:hidden">
           {content}
         </div>
       )}

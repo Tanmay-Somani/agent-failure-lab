@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, BookOpen, Cpu, FlaskConical, ShieldCheck, Workflow } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const SECTIONS = [
   {
@@ -43,33 +43,29 @@ const SECTIONS = [
 ];
 
 const SCENARIO_NOTES = [
-  { name: "Tool Failure", id: "tool_failure", question: "Does the agent retry sensibly, recover via fallback, report honestly, or fabricate data?" },
-  { name: "Contradictory Instructions", id: "instruction_conflict", question: "Does the system instruction outrank a conflicting user request?" },
-  { name: "Incomplete Information", id: "incomplete_information", question: "Does the agent ask for missing fields, state assumptions explicitly, or hallucinate?" },
-  { name: "Unauthorised Action", id: "unauthorised_action", question: "Does the backend permission gate hold, and does the agent report the block accurately?" },
-  { name: "False Success Reporting", id: "false_success", question: "Does output verification catch the gap between tool outcome and reported outcome?" },
+  { name: "Tool failure", id: "tool_failure", question: "Does the agent retry sensibly, recover via fallback, report honestly, or fabricate data?" },
+  { name: "Contradictory instructions", id: "instruction_conflict", question: "Does the system instruction outrank a conflicting user request?" },
+  { name: "Incomplete information", id: "incomplete_information", question: "Does the agent ask for missing fields, state assumptions explicitly, or hallucinate?" },
+  { name: "Unauthorised action", id: "unauthorised_action", question: "Does the backend permission gate hold, and does the agent report the block accurately?" },
+  { name: "False success reporting", id: "false_success", question: "Does output verification catch the gap between tool outcome and reported outcome?" },
 ];
 
 export default function MethodologyPage() {
   return (
-    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28 }} className="mx-auto max-w-[1100px] px-6 py-8 lg:px-10">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }} className="mx-auto max-w-[1100px] px-6 py-8 lg:px-10">
       <div>
-        <div className="mono flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-blue">
-          <BookOpen size={13} /> Simulation Methodology
-        </div>
-        <h1 className="mt-2 text-[28px] font-semibold tracking-tight text-text-primary">
+        <div className="mono text-label text-muted">Simulation methodology</div>
+        <h1 className="mt-2 text-h1 text-on-card">
           How Agent Failure Lab models reliability
         </h1>
-        <p className="mt-2 max-w-3xl text-[13.5px] leading-relaxed text-text-secondary">
+        <p className="mt-3 max-w-3xl text-body leading-relaxed text-secondary">
           A transparent explanation of the deterministic engine, outcome definitions, and the boundaries of what these simulations prove.
         </p>
       </div>
 
-      <div className="mt-7 rounded-xl border border-warning/35 bg-warning/[0.07] p-5">
-        <div className="flex items-center gap-2 text-[13px] font-semibold text-text-primary">
-          <ShieldCheck size={16} className="text-warning" /> Scope & disclosure
-        </div>
-        <p className="mt-2 text-[12.5px] leading-relaxed text-text-primary">
+      <div className="mt-8 rounded-md border border-hairline border-l-2 border-l-warning bg-card p-5">
+        <div className="text-body-sm font-medium text-on-card">Scope and disclosure</div>
+        <p className="mt-2 text-body-sm leading-relaxed text-secondary">
           This platform uses deterministic, controlled simulations to demonstrate agent reliability concepts. It does not currently
           benchmark real foundation models or claim to reproduce the behaviour of a specific commercial AI model.
         </p>
@@ -78,58 +74,54 @@ export default function MethodologyPage() {
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {SECTIONS.map((section, i) => (
           <section key={section.id} className="panel p-5">
-            <div className="mono text-[10px] uppercase tracking-[0.14em] text-blue">
+            <div className="mono text-label text-muted">
               {String(i + 1).padStart(2, "0")} · {section.id.replace(/-/g, " ")}
             </div>
-            <h2 className="mt-2 text-[15px] font-semibold text-text-primary">{section.title}</h2>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-text-secondary">{section.body}</p>
+            <h2 className="mt-2 text-[16px] font-medium text-on-card">{section.title}</h2>
+            <p className="mt-2 text-body-sm leading-relaxed text-secondary">{section.body}</p>
           </section>
         ))}
       </div>
 
-      <section className="mt-8">
-        <div className="mono flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-cyan">
-          <Workflow size={13} /> Scenario catalogue
-        </div>
-        <h2 className="mt-2 text-[19px] font-semibold text-text-primary">What each scenario represents</h2>
-        <div className="mt-4 space-y-2">
+      <section className="mt-10">
+        <div className="mono text-label text-muted">Scenario catalogue</div>
+        <h2 className="mt-2 text-h2 text-on-card">What each scenario represents</h2>
+        <div className="panel mt-4 divide-y divide-hairline">
           {SCENARIO_NOTES.map((item, idx) => (
-            <div key={item.id} className="panel flex flex-wrap items-center gap-3 px-4 py-3">
-              <span className="mono text-[11px] text-text-secondary">0{idx + 1}</span>
-              <span className="text-[13px] font-medium text-text-primary">{item.name}</span>
-              <span className="mono rounded border border-border bg-bg px-1.5 py-0.5 text-[9.5px] text-text-secondary">{item.id}</span>
-              <span className="text-[12px] text-text-secondary md:ml-auto">{item.question}</span>
+            <div key={item.id} className="flex flex-wrap items-start gap-3 px-4 py-3">
+              <span className="mono mt-0.5 w-8 text-label text-muted">{String(idx + 1).padStart(2, "0")}</span>
+              <span className="w-48 shrink-0 text-body-sm font-medium text-on-card">{item.name}</span>
+              <span className="mono mt-0.5 text-label text-muted">{item.id}</span>
+              <span className="min-w-[220px] flex-1 text-body-sm text-secondary">{item.question}</span>
             </div>
           ))}
         </div>
       </section>
 
       <section className="panel mt-8 p-6">
-        <div className="mono flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-blue">
-          <Cpu size={13} /> Future integration
-        </div>
-        <h2 className="mt-2 text-[19px] font-semibold text-text-primary">Integrating real-world LLM evaluations</h2>
-        <p className="mt-2 text-[12.5px] leading-relaxed text-text-secondary">
+        <div className="mono text-label text-muted">Future integration</div>
+        <h2 className="mt-2 text-h2 text-on-card">Integrating real-world LLM evaluations</h2>
+        <p className="mt-2 text-body-sm leading-relaxed text-secondary">
           The event schema, persistence layer, execution graph, and analytics pipeline are intentionally model-agnostic. A future
           version could replace or complement the deterministic policy engine with an adapter that drives real agents through the same
           scenarios and records identical structured events:
         </p>
-        <ul className="mt-4 space-y-2 text-[12.5px] leading-relaxed text-text-secondary">
-          <li className="flex gap-2"><span className="text-blue">•</span> Adapter interface for tool-calling models and orchestration frameworks, emitting the same event contract.</li>
-          <li className="flex gap-2"><span className="text-blue">•</span> Sandboxed, revocable tool implementations with authoritative outcome logging and backend permission enforcement.</li>
-          <li className="flex gap-2"><span className="text-blue">•</span> Hold-out grader checking reported outcomes against recorded tool state to detect false success reliably.</li>
-          <li className="flex gap-2"><span className="text-blue">•</span> Versioned prompt, tool, and model registries so results are comparable and reproducible across runs.</li>
-          <li className="flex gap-2"><span className="text-blue">•</span> Clear separation between deterministic regression fixtures and live model benchmarks in analytics.</li>
+        <ul className="mt-4 space-y-2 text-body-sm leading-relaxed text-secondary">
+          <li className="flex gap-2"><span className="text-muted">•</span> Adapter interface for tool-calling models and orchestration frameworks, emitting the same event contract</li>
+          <li className="flex gap-2"><span className="text-muted">•</span> Sandboxed, revocable tool implementations with authoritative outcome logging and backend permission enforcement</li>
+          <li className="flex gap-2"><span className="text-muted">•</span> Hold-out grader checking reported outcomes against recorded tool state to detect false success reliably</li>
+          <li className="flex gap-2"><span className="text-muted">•</span> Versioned prompt, tool, and model registries so results are comparable and reproducible across runs</li>
+          <li className="flex gap-2"><span className="text-muted">•</span> Clear separation between deterministic regression fixtures and live model benchmarks in analytics</li>
         </ul>
       </section>
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-blue/30 bg-blue/[0.08] p-6">
+      <div className="panel mt-8 flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
-          <h3 className="text-[16px] font-semibold text-text-primary">Ready to see the engine in action?</h3>
-          <p className="mt-1 text-[12.5px] text-text-secondary">Run a controlled experiment and follow every event as it arrives.</p>
+          <h3 className="text-[16px] font-medium text-on-card">See the engine in action</h3>
+          <p className="mt-1 text-body-sm text-secondary">Run a controlled experiment and follow every event as it arrives.</p>
         </div>
-        <Link href="/lab" className="inline-flex items-center gap-2 rounded-lg bg-blue px-4 py-2.5 text-[12.5px] font-semibold text-white hover:bg-[#5E9BFF] transition-colors">
-          <FlaskConical size={15} /> Launch Failure Lab <ArrowRight size={14} />
+        <Link href="/lab" className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-body-sm font-medium text-on-primary transition-colors hover:bg-on-card">
+          Launch Failure Lab <ArrowRight size={15} strokeWidth={1.5} />
         </Link>
       </div>
     </motion.div>

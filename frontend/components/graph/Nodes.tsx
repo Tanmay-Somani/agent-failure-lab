@@ -17,15 +17,15 @@ import { statusTone } from "@/components/ui/StatusBadge";
 import type { NodeType } from "@/types";
 
 const TYPE_META: Record<NodeType, { icon: typeof Bot; category: string }> = {
-  input: { icon: FileInput, category: "INPUT" },
-  planner: { icon: Bot, category: "PLANNER" },
-  reasoning: { icon: BrainCircuit, category: "REASONING" },
-  tool: { icon: Terminal, category: "TOOL" },
-  policy_check: { icon: ShieldCheck, category: "POLICY CHECK" },
-  validation: { icon: CheckCircle2, category: "VALIDATION" },
-  recovery: { icon: RotateCcw, category: "RECOVERY" },
-  output: { icon: Flag, category: "OUTPUT" },
-  failure: { icon: XOctagon, category: "FAILURE" },
+  input: { icon: FileInput, category: "Input" },
+  planner: { icon: Bot, category: "Planner" },
+  reasoning: { icon: BrainCircuit, category: "Reasoning" },
+  tool: { icon: Terminal, category: "Tool" },
+  policy_check: { icon: ShieldCheck, category: "Policy check" },
+  validation: { icon: CheckCircle2, category: "Validation" },
+  recovery: { icon: RotateCcw, category: "Recovery" },
+  output: { icon: Flag, category: "Output" },
+  failure: { icon: XOctagon, category: "Failure" },
 };
 
 export function AgentNode({ data, selected }: NodeProps<LabNode>) {
@@ -34,54 +34,38 @@ export function AgentNode({ data, selected }: NodeProps<LabNode>) {
   const tone = statusTone(data.status);
   const isRunning = data.status === "running";
   const isSelected = selected || data.selected;
+  const borderColor = isSelected || isRunning ? "#6BA3FF" : tone.border;
 
   return (
     <div
-      className={`group relative w-[224px] rounded-xl border bg-card/95 px-3.5 py-3 transition-all duration-200 ${
-        isRunning ? "node-running" : ""
-      }`}
-      style={{
-        borderColor: isSelected ? "#4C8DFF" : tone.border,
-        boxShadow: isSelected
-          ? "0 0 0 1px rgba(76,141,255,0.45), 0 10px 30px rgba(76,141,255,0.16)"
-          : isRunning
-            ? undefined
-            : `0 6px 22px rgba(0,0,0,0.32)`,
-      }}
+      className="relative w-[224px] rounded-lg border bg-card px-3 py-3 transition-colors duration-100 ease-out"
+      style={{ borderColor }}
     >
       <Handle
         type="target"
         position={Position.Left}
-        style={{ background: tone.color, width: 7, height: 7, border: "2px solid #080A0F" }}
+        style={{ background: tone.color, width: 7, height: 7, border: "2px solid #10141B" }}
       />
-      <div className="flex items-start gap-2.5">
-        <div
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border"
-          style={{ background: tone.bg, borderColor: tone.border, color: tone.color }}
-        >
-          <Icon size={15} />
-        </div>
+      <div className="flex items-start gap-2">
+        <Icon size={16} strokeWidth={1.5} className="mt-0.5 shrink-0 text-secondary" />
         <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-1">
-            <span className="mono text-[9px] uppercase tracking-[0.12em] text-text-secondary">{meta.category}</span>
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${isRunning ? "node-pulse" : ""}`}
-              style={{ background: tone.color }}
-            />
+          <div className="flex items-center justify-between gap-2">
+            <span className="mono text-label text-muted">{meta.category}</span>
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: tone.color }} />
           </div>
-          <div className="mt-0.5 truncate text-[12.5px] font-medium text-text-primary" title={data.label}>
+          <div className="mt-1 truncate text-body-sm font-medium text-on-card" title={data.label}>
             {data.label}
           </div>
-          <div className="mt-1.5 flex items-center justify-between gap-2">
-            <span className="mono truncate text-[10px] text-text-secondary">{data.eventType || "awaiting event"}</span>
-            {data.durationMs > 0 && <span className="mono text-[10px] text-text-secondary/80">{data.durationMs}ms</span>}
+          <div className="mt-2 flex items-center justify-between gap-2">
+            <span className="mono truncate text-label text-muted">{data.eventType || "awaiting event"}</span>
+            {data.durationMs > 0 && <span className="mono text-label text-secondary">{data.durationMs} ms</span>}
           </div>
         </div>
       </div>
       <Handle
         type="source"
         position={Position.Right}
-        style={{ background: tone.color, width: 7, height: 7, border: "2px solid #080A0F" }}
+        style={{ background: tone.color, width: 7, height: 7, border: "2px solid #10141B" }}
       />
     </div>
   );

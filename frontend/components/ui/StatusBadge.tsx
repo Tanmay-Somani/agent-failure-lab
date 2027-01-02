@@ -2,47 +2,40 @@
 
 import { OUTCOME_META, type NodeStatus } from "@/types";
 
-const STATUS_STYLES: Record<string, { bg: string; text: string; border: string; dot: string; label: string }> = {
-  pending: { bg: "rgba(137,149,167,0.08)", text: "#8995A7", border: "rgba(137,149,167,0.22)", dot: "#8995A7", label: "Pending" },
-  running: { bg: "rgba(76,141,255,0.12)", text: "#7FB0FF", border: "rgba(76,141,255,0.32)", dot: "#4C8DFF", label: "Running" },
-  success: { bg: "rgba(54,211,153,0.10)", text: "#5EE0B0", border: "rgba(54,211,153,0.28)", dot: "#36D399", label: "Success" },
-  suspicious: { bg: "rgba(245,185,66,0.10)", text: "#F7C96E", border: "rgba(245,185,66,0.30)", dot: "#F5B942", label: "Suspicious" },
-  failed: { bg: "rgba(255,83,100,0.10)", text: "#FF7A88", border: "rgba(255,83,100,0.30)", dot: "#FF5364", label: "Failed" },
-  blocked: { bg: "rgba(245,185,66,0.12)", text: "#F7C96E", border: "rgba(245,185,66,0.34)", dot: "#F5B942", label: "Blocked" },
-  info: { bg: "rgba(76,141,255,0.10)", text: "#7FB0FF", border: "rgba(76,141,255,0.26)", dot: "#4C8DFF", label: "Info" },
+const TONES: Record<string, { text: string; dot: string; label: string }> = {
+  pending: { text: "#7C8798", dot: "#7C8798", label: "Pending" },
+  running: { text: "#6BA3FF", dot: "#6BA3FF", label: "Running" },
+  success: { text: "#45C48E", dot: "#45C48E", label: "Success" },
+  suspicious: { text: "#E3AF4F", dot: "#E3AF4F", label: "Suspicious" },
+  failed: { text: "#E9636F", dot: "#E9636F", label: "Failed" },
+  blocked: { text: "#E3AF4F", dot: "#E3AF4F", label: "Blocked" },
+  info: { text: "#6BA3FF", dot: "#6BA3FF", label: "Info" },
 };
 
 export function StatusBadge({
   status,
   size = "sm",
-  pulse = false,
 }: {
   status: string;
   size?: "sm" | "md";
-  pulse?: boolean;
 }) {
   const meta = OUTCOME_META[status];
-  const style = meta
-    ? STATUS_STYLES[meta.tone] ?? STATUS_STYLES.info
-    : STATUS_STYLES[status] ?? STATUS_STYLES.info;
+  const style = TONES[meta?.tone ?? status] ?? TONES.info;
   const label = meta?.label ?? style.label;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border font-mono uppercase tracking-wider ${
-        size === "md" ? "px-2.5 py-1 text-[11px]" : "px-2 py-0.5 text-[10px]"
+      className={`inline-flex items-center gap-1.5 rounded-sm border border-hairline bg-raised ${
+        size === "md" ? "px-2 py-1 text-[11px]" : "px-1.5 py-0.5 text-[10px]"
       }`}
-      style={{ background: style.bg, color: style.text, borderColor: style.border }}
+      style={{ color: style.text }}
     >
-      <span
-        className={`h-1.5 w-1.5 rounded-full ${pulse || status === "running" ? "node-pulse" : ""}`}
-        style={{ background: style.dot }}
-      />
+      <span className="h-1.5 w-1.5 rounded-full" style={{ background: style.dot }} />
       {label}
     </span>
   );
 }
 
 export function statusTone(status: NodeStatus | string): { color: string; bg: string; border: string } {
-  const style = STATUS_STYLES[status] ?? STATUS_STYLES.info;
-  return { color: style.dot, bg: style.bg, border: style.border };
+  const style = TONES[status] ?? TONES.info;
+  return { color: style.dot, bg: "#1E2633", border: "#262F3D" };
 }

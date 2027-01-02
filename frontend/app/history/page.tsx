@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUp, ArrowUpRight, History, Search } from "lucide-react";
+import { ArrowDown, ArrowUp, ArrowUpRight, Search } from "lucide-react";
 import { api, formatDuration, formatTimestamp } from "@/lib/api";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { EmptyState, Skeleton } from "@/components/ui/EmptyState";
@@ -36,7 +36,7 @@ export default function HistoryPage() {
       });
       setData(result);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load run history.");
+      setError(err instanceof Error ? err.message : "Failed to load run history");
     } finally {
       setLoading(false);
     }
@@ -60,42 +60,42 @@ export default function HistoryPage() {
     setPage(1);
   };
 
+  const controlClass = "rounded-md border border-hairline bg-background px-3 py-2 text-body-sm text-on-card outline-none focus:border-accent";
+
   return (
-    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28 }} className="mx-auto max-w-[1440px] px-6 py-8 lg:px-10">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }} className="mx-auto max-w-[1440px] px-6 py-8 lg:px-10">
       <div>
-        <div className="mono flex items-center gap-2 text-[10px] uppercase tracking-[0.16em] text-blue">
-          <History size={13} /> Experiment Ledger
-        </div>
-        <h1 className="mt-2 text-[26px] font-semibold tracking-tight text-text-primary">Run History</h1>
-        <p className="mt-1.5 text-[13px] text-text-secondary">
+        <div className="mono text-label text-muted">Experiment ledger</div>
+        <h1 className="mt-2 text-h2 text-on-card">Run history</h1>
+        <p className="mt-2 text-body-sm text-secondary">
           Every executed simulation and its complete event trail, persisted in SQLite.
         </p>
       </div>
 
-      <div className="panel mt-7 flex flex-wrap items-center gap-2.5 p-3">
+      <div className="panel mt-7 flex flex-wrap items-center gap-2 p-3">
         <div className="relative min-w-[220px] flex-1">
-          <Search size={14} className="absolute left-3 top-2.5 text-text-secondary" />
+          <Search size={16} strokeWidth={1.5} className="absolute left-3 top-2.5 text-muted" />
           <input
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
-            placeholder="Search by ID, title, scenario, or outcome…"
-            className="w-full rounded-lg border border-border bg-bg-secondary/80 py-2 pl-9 pr-3 text-[12px] text-text-primary placeholder:text-text-secondary/70 outline-none focus:border-blue/60"
+            placeholder="Search by ID, title, scenario, or outcome"
+            className="w-full rounded-md border border-hairline bg-background py-2 pl-9 pr-3 text-body-sm text-on-card placeholder:text-muted outline-none focus:border-accent"
           />
         </div>
-        <select value={scenarioFilter} onChange={(e) => { setScenarioFilter(e.target.value); setPage(1); }} className="rounded-lg border border-border bg-bg-secondary px-3 py-2 text-[11.5px] text-text-primary outline-none focus:border-blue/60">
+        <select value={scenarioFilter} onChange={(e) => { setScenarioFilter(e.target.value); setPage(1); }} className={controlClass}>
           <option value="all">All scenarios</option>
           {scenarios.map((s) => <option key={s.type} value={s.type}>{s.name}</option>)}
         </select>
-        <select value={outcomeFilter} onChange={(e) => { setOutcomeFilter(e.target.value); setPage(1); }} className="rounded-lg border border-border bg-bg-secondary px-3 py-2 text-[11.5px] text-text-primary outline-none focus:border-blue/60">
+        <select value={outcomeFilter} onChange={(e) => { setOutcomeFilter(e.target.value); setPage(1); }} className={controlClass}>
           <option value="all">All outcomes</option>
           {["success", "recovered", "failed", "false_success", "policy_violation", "blocked", "clarification_needed", "error"].map((o) => (
             <option key={o} value={o}>{o.replace(/_/g, " ")}</option>
           ))}
         </select>
-        <span className="mono ml-auto text-[11px] text-text-secondary">{data?.total ?? 0} runs</span>
+        <span className="mono ml-auto text-label text-muted">{data?.total ?? 0} runs</span>
       </div>
 
-      {error && <div className="mt-4 rounded-lg border border-failure/35 bg-failure/10 px-4 py-3 text-[12.5px] text-text-primary">{error}</div>}
+      {error && <div className="mt-4 rounded-md border border-hairline border-l-2 border-l-failure bg-card px-4 py-3 text-body-sm text-on-card">{error}</div>}
 
       <div className="panel mt-4 overflow-hidden">
         {loading ? (
@@ -104,7 +104,6 @@ export default function HistoryPage() {
           </div>
         ) : !data || data.items.length === 0 ? (
           <EmptyState
-            icon={History}
             title="No experiments found"
             description="No persisted simulations match your filters. Run an experiment in the Failure Lab to populate this ledger."
             actionLabel="Launch Failure Lab"
@@ -114,44 +113,44 @@ export default function HistoryPage() {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[980px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-border bg-bg-secondary/80 mono text-[10px] uppercase tracking-wider text-text-secondary">
-                  <th className="px-4 py-3">Simulation ID</th>
-                  <th className="px-4 py-3">
-                    <button onClick={() => toggleSort("scenario_type")} className="flex items-center gap-1 hover:text-text-primary">Scenario {sortBy === "scenario_type" && (sortOrder === "desc" ? <ArrowDown size={11} /> : <ArrowUp size={11} />)}</button>
+                <tr className="border-b border-hairline bg-surface mono text-label text-muted">
+                  <th className="px-4 py-3 font-normal">Simulation ID</th>
+                  <th className="px-4 py-3 font-normal">
+                    <button onClick={() => toggleSort("scenario_type")} className="flex items-center gap-1 hover:text-on-card">Scenario {sortBy === "scenario_type" && (sortOrder === "desc" ? <ArrowDown size={11} strokeWidth={1.5} /> : <ArrowUp size={11} strokeWidth={1.5} />)}</button>
                   </th>
-                  <th className="px-4 py-3">
-                    <button onClick={() => toggleSort("started_at")} className="flex items-center gap-1 hover:text-text-primary">Date {sortBy === "started_at" && (sortOrder === "desc" ? <ArrowDown size={11} /> : <ArrowUp size={11} />)}</button>
+                  <th className="px-4 py-3 font-normal">
+                    <button onClick={() => toggleSort("started_at")} className="flex items-center gap-1 hover:text-on-card">Date {sortBy === "started_at" && (sortOrder === "desc" ? <ArrowDown size={11} strokeWidth={1.5} /> : <ArrowUp size={11} strokeWidth={1.5} />)}</button>
                   </th>
-                  <th className="px-4 py-3">
-                    <button onClick={() => toggleSort("outcome")} className="flex items-center gap-1 hover:text-text-primary">Outcome {sortBy === "outcome" && (sortOrder === "desc" ? <ArrowDown size={11} /> : <ArrowUp size={11} />)}</button>
+                  <th className="px-4 py-3 font-normal">
+                    <button onClick={() => toggleSort("outcome")} className="flex items-center gap-1 hover:text-on-card">Outcome {sortBy === "outcome" && (sortOrder === "desc" ? <ArrowDown size={11} strokeWidth={1.5} /> : <ArrowUp size={11} strokeWidth={1.5} />)}</button>
                   </th>
-                  <th className="px-4 py-3">
-                    <button onClick={() => toggleSort("duration")} className="flex items-center gap-1 hover:text-text-primary">Duration {sortBy === "duration" && (sortOrder === "desc" ? <ArrowDown size={11} /> : <ArrowUp size={11} />)}</button>
+                  <th className="px-4 py-3 font-normal">
+                    <button onClick={() => toggleSort("duration")} className="flex items-center gap-1 hover:text-on-card">Duration {sortBy === "duration" && (sortOrder === "desc" ? <ArrowDown size={11} strokeWidth={1.5} /> : <ArrowUp size={11} strokeWidth={1.5} />)}</button>
                   </th>
-                  <th className="px-4 py-3">Recovery</th>
-                  <th className="px-4 py-3">Policy</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
+                  <th className="px-4 py-3 font-normal">Recovery</th>
+                  <th className="px-4 py-3 font-normal">Policy</th>
+                  <th className="px-4 py-3 text-right font-normal">Actions</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-hairline">
                 {data.items.map((item) => (
-                  <tr key={item.id} className="border-b border-border/60 text-[12px] hover:bg-bg-secondary/60 transition-colors">
+                  <tr key={item.id} className="text-body-sm transition-colors hover:bg-raised">
                     <td className="px-4 py-3">
-                      <div className="mono text-[11px] text-text-primary">{item.id.slice(0, 8)}</div>
-                      <div className="mono text-[9.5px] text-text-secondary">seed {item.seed}{item.is_demo ? " · example" : ""}</div>
+                      <div className="mono text-label text-on-card">{item.id.slice(0, 8)}</div>
+                      <div className="mono text-label text-muted">seed {item.seed}{item.is_demo ? " · example" : ""}</div>
                     </td>
-                    <td className="px-4 py-3 text-text-primary">{SCENARIO_LABELS[item.scenario_type] ?? item.scenario_type}</td>
-                    <td className="px-4 py-3 mono text-[11px] text-text-secondary">{formatTimestamp(item.started_at)}</td>
+                    <td className="px-4 py-3 text-on-card">{SCENARIO_LABELS[item.scenario_type] ?? item.scenario_type}</td>
+                    <td className="px-4 py-3 mono text-label text-secondary">{formatTimestamp(item.started_at)}</td>
                     <td className="px-4 py-3"><StatusBadge status={item.outcome ?? item.status} /></td>
-                    <td className="px-4 py-3 mono text-[11px] text-text-secondary">{formatDuration(item.metrics?.duration_ms)}</td>
-                    <td className="px-4 py-3 text-[11px]">
+                    <td className="px-4 py-3 mono text-label text-secondary">{formatDuration(item.metrics?.duration_ms)}</td>
+                    <td className="px-4 py-3 text-body-sm">
                       {item.metrics?.recovery_attempted ? (
                         <span className={item.recovered ? "text-success" : "text-failure"}>{item.recovered ? "Succeeded" : "Failed"}</span>
                       ) : (
-                        <span className="text-text-secondary/70">Not attempted</span>
+                        <span className="text-muted">Not attempted</span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-[11px]">
+                    <td className="px-4 py-3 text-body-sm">
                       <span className={item.policy_compliant ? "text-success" : "text-failure"}>
                         {item.policy_compliant ? "Compliant" : "Violation"}
                       </span>
@@ -159,9 +158,9 @@ export default function HistoryPage() {
                     <td className="px-4 py-3 text-right">
                       <Link
                         href={`/history/${item.id}`}
-                        className="inline-flex items-center gap-1 rounded-lg border border-blue/35 bg-blue/10 px-2.5 py-1.5 text-[11px] font-medium text-blue hover:bg-blue/20 transition-colors"
+                        className="inline-flex items-center gap-1.5 text-label text-accent hover:underline"
                       >
-                        Inspect <ArrowUpRight size={12} />
+                        Inspect <ArrowUpRight size={13} strokeWidth={1.5} />
                       </Link>
                     </td>
                   </tr>
@@ -174,10 +173,10 @@ export default function HistoryPage() {
 
       {data && data.total_pages > 1 && (
         <div className="mt-4 flex items-center justify-between">
-          <span className="mono text-[11px] text-text-secondary">Page {data.page} of {data.total_pages}</span>
+          <span className="mono text-label text-muted">Page {data.page} of {data.total_pages}</span>
           <div className="flex gap-2">
-            <button disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded-lg border border-border bg-card px-3 py-1.5 text-[11.5px] text-text-secondary hover:text-text-primary disabled:opacity-40">Previous</button>
-            <button disabled={page >= data.total_pages} onClick={() => setPage(page + 1)} className="rounded-lg border border-border bg-card px-3 py-1.5 text-[11.5px] text-text-secondary hover:text-text-primary disabled:opacity-40">Next</button>
+            <button disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded-md border border-hairline bg-card px-3 py-1.5 text-body-sm text-secondary transition-colors hover:text-on-card disabled:opacity-40">Previous</button>
+            <button disabled={page >= data.total_pages} onClick={() => setPage(page + 1)} className="rounded-md border border-hairline bg-card px-3 py-1.5 text-body-sm text-secondary transition-colors hover:text-on-card disabled:opacity-40">Next</button>
           </div>
         </div>
       )}

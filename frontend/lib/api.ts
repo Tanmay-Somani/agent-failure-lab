@@ -109,13 +109,13 @@ export const api = {
 
 export function scenarioColor(scenario: ScenarioType | string): string {
   const map: Record<string, string> = {
-    tool_failure: "#4C8DFF",
-    instruction_conflict: "#36D9E6",
-    incomplete_information: "#F5B942",
-    unauthorised_action: "#FF5364",
-    false_success: "#A78BFA",
+    tool_failure: "#6BA3FF",
+    instruction_conflict: "#5AC5D2",
+    incomplete_information: "#E3AF4F",
+    unauthorised_action: "#E9636F",
+    false_success: "#9AA7B8",
   };
-  return map[scenario] ?? "#4C8DFF";
+  return map[scenario] ?? "#6BA3FF";
 }
 
 export function formatDuration(ms?: number): string {

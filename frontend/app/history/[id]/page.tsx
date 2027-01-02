@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, FlaskConical, Rewind } from "lucide-react";
+import { ArrowLeft, Rewind } from "lucide-react";
 import { ApiError, api, formatDuration, formatTimestamp } from "@/lib/api";
 import { buildGraphFromEvents } from "@/lib/graph";
 import { ExecutionGraph } from "@/components/graph/ExecutionGraph";
@@ -25,8 +25,6 @@ export default function SimulationDetailPage() {
   const [error, setError] = useState<string | null>(null);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [showReplay, setShowReplay] = useState(false);
-  const loadDemo = useLabStore((s) => s.loadDemo);
-  const selectScenario = useLabStore((s) => s.selectScenario);
   const setSeed = useLabStore((s) => s.setSeed);
 
   useEffect(() => {
@@ -43,7 +41,7 @@ export default function SimulationDetailPage() {
             "This run no longer exists on the backend. The free Render service has an ephemeral filesystem, so saved runs are cleared whenever it redeploys or wakes from idle. Start a new simulation in the Lab to inspect a live run.",
           );
         } else {
-          setError(err instanceof Error ? err.message : "Simulation not found.");
+          setError(err instanceof Error ? err.message : "Simulation not found");
         }
       })
       .finally(() => setLoading(false));
@@ -70,9 +68,8 @@ export default function SimulationDetailPage() {
     return (
       <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-10">
         <EmptyState
-          icon={FlaskConical}
           title="Run not found on the backend"
-          description={error ?? "The requested simulation does not exist or could not be loaded."}
+          description={error ?? "The requested simulation does not exist or could not be loaded"}
           actionLabel="Back to history"
           actionHref="/history"
           secondaryActionLabel="Run a new simulation in the Lab →"
@@ -93,41 +90,45 @@ export default function SimulationDetailPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-6 py-8 lg:px-10">
-      <Link href="/history" className="mono inline-flex items-center gap-1.5 text-[11px] text-text-secondary hover:text-text-primary">
-        <ArrowLeft size={13} /> Back to Run History
+      <Link href="/history" className="mono inline-flex items-center gap-1.5 text-label text-muted hover:text-on-card">
+        <ArrowLeft size={13} strokeWidth={1.5} /> Back to run history
       </Link>
 
       <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-[24px] font-semibold tracking-tight text-text-primary">
+            <h1 className="text-[24px] font-medium text-on-card">
               {simulation.title ?? SCENARIO_LABELS[simulation.scenario_type] ?? simulation.scenario_type}
             </h1>
             <StatusBadge status={simulation.outcome ?? simulation.status} size="md" />
           </div>
-          <div className="mono mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] text-text-secondary">
+          <div className="mono mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-label text-muted">
             <span>ID {simulation.id}</span>
             <span>Seed {simulation.seed}</span>
             <span>{formatTimestamp(simulation.started_at)}</span>
-            {simulation.is_demo && <span className="text-cyan">EXAMPLE SIMULATION</span>}
+            {simulation.is_demo && <span>Example simulation</span>}
           </div>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => {
-              selectScenario(simulation.scenario_type);
+              useLabStore.setState({
+                scenarioType: simulation.scenario_type,
+                config: { ...simulation.configuration },
+                seed: simulation.seed,
+                selectedDemoKey: null,
+              });
               setSeed(simulation.seed);
-              useLabStore.setState({ config: { ...simulation.configuration }, selectedDemoKey: null });
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 py-2 text-[11.5px] text-text-secondary hover:text-text-primary"
+            className="inline-flex items-center gap-1.5 rounded-md border border-hairline bg-card px-3.5 py-2 text-body-sm text-secondary transition-colors hover:bg-raised hover:text-on-card"
           >
-            <FlaskConical size={13} /> Open in Lab
+            Open in Lab
           </button>
           <button
             onClick={() => setShowReplay(!showReplay)}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-cyan/40 bg-cyan/10 px-3.5 py-2 text-[11.5px] font-medium text-cyan hover:bg-cyan/20"
+            className="inline-flex items-center gap-1.5 rounded-md bg-primary px-3.5 py-2 text-body-sm font-medium text-on-primary transition-colors hover:bg-on-card"
           >
-            <Rewind size={13} /> {showReplay ? "Hide Replay" : "Replay Run"}
+            <Rewind size={14} strokeWidth={1.5} /> {showReplay ? "Hide replay" : "Replay run"}
           </button>
         </div>
       </div>
@@ -137,16 +138,16 @@ export default function SimulationDetailPage() {
       </div>
 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_320px]">
-        <div className="panel grid grid-cols-2 gap-2 p-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="panel grid grid-cols-2 gap-px overflow-hidden sm:grid-cols-3 lg:grid-cols-6">
           {compactMetrics.map(([label, value]) => (
-            <div key={label} className="rounded-lg border border-border/70 bg-bg-secondary/50 px-3 py-2">
-              <div className="mono text-[9px] uppercase tracking-wider text-text-secondary">{label}</div>
-              <div className="mono mt-1 text-[13px] text-text-primary">{value}</div>
+            <div key={label} className="bg-background px-3 py-3">
+              <div className="mono text-label text-muted">{label}</div>
+              <div className="mono mt-1 text-[13px] text-on-card">{value}</div>
             </div>
           ))}
         </div>
         <div className="panel p-4">
-          <div className="mono text-[10px] uppercase tracking-[0.14em] text-text-secondary">Configuration</div>
+          <div className="mono text-label text-muted">Configuration</div>
           <div className="mt-2">
             <JsonViewer data={simulation.configuration} compact />
           </div>
@@ -166,18 +167,18 @@ export default function SimulationDetailPage() {
             {selectedNode ? (
               <div className="h-full overflow-y-auto p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="mono text-[10px] uppercase tracking-[0.14em] text-text-secondary">Selected Node</span>
+                  <span className="mono text-label text-muted">Selected node</span>
                   <StatusBadge status={selectedNode.data.status} />
                 </div>
-                <h3 className="mt-2 text-[14px] font-semibold text-text-primary">{selectedNode.data.label}</h3>
-                <p className="mt-2 text-[11.5px] leading-relaxed text-text-primary">{selectedNode.data.decision}</p>
-                <p className="mt-2 text-[11.5px] leading-relaxed text-text-secondary">{selectedNode.data.explanation}</p>
-                <div className="mono mt-3 text-[10px] uppercase text-text-secondary">Latest output</div>
+                <h3 className="mt-2 text-[15px] font-medium text-on-card">{selectedNode.data.label}</h3>
+                <p className="mt-2 text-body-sm leading-relaxed text-on-card">{selectedNode.data.decision}</p>
+                <p className="mt-2 text-body-sm leading-relaxed text-secondary">{selectedNode.data.explanation}</p>
+                <div className="mono mt-3 text-label text-muted">Latest output</div>
                 <div className="mt-1.5"><JsonViewer data={selectedNode.data.events[selectedNode.data.events.length - 1]?.output ?? null} compact /></div>
               </div>
             ) : (
-              <div className="flex h-full items-center justify-center px-6 text-center text-[12px] text-text-secondary">
-                Click a node in the persisted execution graph to view its decision and output.
+              <div className="flex h-full items-center justify-center px-6 text-center text-body-sm text-muted">
+                Click a node in the persisted execution graph to view its decision and output
               </div>
             )}
           </div>

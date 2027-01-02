@@ -35,7 +35,7 @@ export function ReplayViewer({
       const session = await api.createReplay(simulation.id);
       setReplay(session);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not start replay.");
+      setError(err instanceof Error ? err.message : "Could not start replay");
     }
   }, [simulation.id]);
 
@@ -59,7 +59,7 @@ export function ReplayViewer({
         eventsRef.current = [...eventsRef.current, event].sort((a, b) => a.sequence_number - b.sequence_number);
         setEvents(eventsRef.current);
       } catch {
-        setError("Malformed replay event.");
+        setError("Malformed replay event");
       }
     });
     source.addEventListener("done", () => {
@@ -68,7 +68,7 @@ export function ReplayViewer({
       sourceRef.current = null;
     });
     source.addEventListener("error", (evt) => {
-      if ((evt as MessageEvent).data) setError("Replay stream reported an error.");
+      if ((evt as MessageEvent).data) setError("Replay stream reported an error");
     });
 
     return () => {
@@ -82,26 +82,26 @@ export function ReplayViewer({
     <div className="space-y-3">
       <div className="panel flex flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div className="flex items-center gap-3">
-          <span className="mono text-[10px] uppercase tracking-[0.14em] text-cyan">Persisted Event Replay</span>
-          <span className="mono text-[10.5px] text-text-secondary">
+          <span className="mono text-label text-muted">Persisted event replay</span>
+          <span className="mono text-label text-secondary">
             {events.length} / {simulation.events.length} events
             {done ? " · complete" : ""}
           </span>
-          {error && <span className="text-[11px] text-failure">{error}</span>}
+          {error && <span className="text-body-sm text-failure">{error}</span>}
         </div>
         <div className="flex items-center gap-2">
           {replay && !done && (
             <>
               <button
                 onClick={() => setPaused(!paused)}
-                className="flex items-center gap-1.5 rounded-lg border border-border bg-bg-secondary px-3 py-1.5 text-[11px] text-text-secondary hover:text-text-primary"
+                className="flex items-center gap-1.5 rounded-md border border-hairline bg-background px-3 py-1.5 text-label text-secondary transition-colors hover:text-on-card"
               >
-                {paused ? <Play size={12} /> : <Pause size={12} />} {paused ? "Resume" : "Pause"}
+                {paused ? <Play size={12} strokeWidth={1.5} /> : <Pause size={12} strokeWidth={1.5} />} {paused ? "Resume" : "Pause"}
               </button>
               <select
                 value={speed}
                 onChange={(e) => setSpeed(Number(e.target.value))}
-                className="mono rounded-lg border border-border bg-bg-secondary px-2 py-1.5 text-[11px] text-text-secondary"
+                className="mono rounded-md border border-hairline bg-background px-2 py-1.5 text-label text-secondary"
               >
                 <option value={0.5}>0.5×</option>
                 <option value={1}>1×</option>
@@ -112,9 +112,9 @@ export function ReplayViewer({
           )}
           <button
             onClick={startReplay}
-            className="flex items-center gap-1.5 rounded-lg border border-cyan/40 bg-cyan/10 px-3 py-1.5 text-[11px] font-medium text-cyan hover:bg-cyan/20"
+            className="flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-label font-medium text-on-primary transition-colors hover:bg-on-card"
           >
-            <Rewind size={12} /> {replay ? "Restart Replay" : "Start Replay"}
+            <Rewind size={12} strokeWidth={1.5} /> {replay ? "Restart replay" : "Start replay"}
           </button>
         </div>
       </div>

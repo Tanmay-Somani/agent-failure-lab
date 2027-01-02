@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { Pause, Play, RotateCcw, Rewind, Zap } from "lucide-react";
+import { Pause, Play, RotateCcw, Rewind } from "lucide-react";
 import { api } from "@/lib/api";
 import { buildGraphFromEvents } from "@/lib/graph";
 import { useLabStore } from "@/stores/useLabStore";
@@ -27,7 +27,7 @@ export default function LabPage() {
     api
       .scenarios()
       .then((data) => store.setCatalog(data.scenarios, data.demo_experiments))
-      .catch((err) => setCatalogError(err instanceof Error ? err.message : "Could not load scenario catalogue."));
+      .catch((err) => setCatalogError(err instanceof Error ? err.message : "Could not load scenario catalogue"));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -59,7 +59,7 @@ export default function LabPage() {
       });
       store.beginSimulation(response.simulation_id, "live");
     } catch (err) {
-      store.setError(err instanceof Error ? err.message : "Failed to create simulation.");
+      store.setError(err instanceof Error ? err.message : "Failed to create simulation");
     } finally {
       setSubmitting(false);
     }
@@ -77,52 +77,47 @@ export default function LabPage() {
       // Slight delay lets the effect reset the EventSource cleanly before reconnecting.
       setTimeout(() => store.setSpeed(store.speed), 30);
     } catch (err) {
-      store.setError(err instanceof Error ? err.message : "Replay could not be started.");
+      store.setError(err instanceof Error ? err.message : "Replay could not be started");
     } finally {
       setReplayStarting(false);
     }
   }, [store]);
 
-  const handleLoadDemo = (demo: DemoExperiment) => {
-    store.loadDemo(demo);
-  };
-
   const activeStream = store.streamMode !== "idle";
 
   return (
-    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28 }} className="flex h-screen flex-col overflow-hidden">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-bg-secondary/70 px-5 py-3">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.22 }} className="flex h-screen flex-col overflow-hidden">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-hairline bg-surface px-5 py-3">
         <div className="flex items-center gap-3">
           <div>
-            <h1 className="text-[17px] font-semibold tracking-tight text-text-primary">Failure Lab</h1>
-            <p className="text-[11px] text-text-secondary">Configure, execute, and inspect deterministic agent failures</p>
+            <h1 className="text-[16px] font-medium text-on-card">Failure Lab</h1>
+            <p className="text-label text-muted">Configure, execute, and inspect deterministic agent failures</p>
           </div>
           {store.simulationId && (
-            <StatusBadge status={store.streamMode === "replay" ? "running" : store.finished ? "success" : "running"} pulse={store.isRunning && !store.isPaused} />
+            <StatusBadge status={store.streamMode === "replay" ? "running" : store.finished ? "success" : "running"} />
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {store.simulationId && (
-            <span className="mono hidden rounded-lg border border-border bg-bg px-2.5 py-1.5 text-[10px] text-text-secondary xl:inline-block">
-              {store.streamMode === "replay" ? "REPLAY · " : "RUN · "}
-              {store.simulationId.slice(0, 8)}
+            <span className="mono hidden rounded-sm border border-hairline bg-card px-2.5 py-1.5 text-label text-muted xl:inline-block">
+              {store.streamMode === "replay" ? "Replay" : "Run"} {store.simulationId.slice(0, 8)}
             </span>
           )}
           {activeStream && (
             <>
               <button
                 onClick={() => store.setPaused(!store.isPaused)}
-                className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-[11.5px] text-text-secondary hover:text-text-primary transition-colors"
+                className="flex items-center gap-1.5 rounded-md border border-hairline bg-card px-3 py-2 text-label text-secondary transition-colors hover:text-on-card"
                 title={store.isPaused ? "Resume stream" : "Pause stream"}
               >
-                {store.isPaused ? <Play size={13} /> : <Pause size={13} />}
+                {store.isPaused ? <Play size={13} strokeWidth={1.5} /> : <Pause size={13} strokeWidth={1.5} />}
                 {store.isPaused ? "Resume" : "Pause"}
               </button>
               <select
                 value={store.speed}
                 onChange={(e) => store.setSpeed(Number(e.target.value))}
-                className="mono rounded-lg border border-border bg-card px-2.5 py-2 text-[11px] text-text-secondary outline-none focus:border-blue/60"
+                className="mono rounded-md border border-hairline bg-card px-2.5 py-2 text-label text-secondary outline-none focus:border-accent"
                 title="Execution speed"
               >
                 <option value={0.5}>0.5×</option>
@@ -133,38 +128,37 @@ export default function LabPage() {
               <button
                 onClick={handleReplay}
                 disabled={replayStarting || !store.finished}
-                className="flex items-center gap-1.5 rounded-lg border border-cyan/35 bg-cyan/10 px-3 py-2 text-[11.5px] text-cyan hover:bg-cyan/15 disabled:opacity-40 transition-colors"
+                className="flex items-center gap-1.5 rounded-md border border-hairline bg-card px-3 py-2 text-label text-on-card transition-colors hover:bg-raised disabled:opacity-40"
               >
-                <Rewind size={13} /> Replay
+                <Rewind size={13} strokeWidth={1.5} /> Replay
               </button>
               <button
                 onClick={store.clearRun}
-                className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-2 text-[11.5px] text-text-secondary hover:text-text-primary transition-colors"
+                className="flex items-center gap-1.5 rounded-md border border-hairline bg-card px-3 py-2 text-label text-secondary transition-colors hover:text-on-card"
               >
-                <RotateCcw size={13} /> Clear
+                <RotateCcw size={13} strokeWidth={1.5} /> Clear
               </button>
             </>
           )}
           <button
             onClick={handleRun}
             disabled={submitting || store.isRunning}
-            className="flex items-center gap-1.5 rounded-lg bg-blue px-3.5 py-2 text-[12px] font-semibold text-white shadow-[0_4px_18px_rgba(76,141,255,0.25)] hover:bg-[#5E9BFF] disabled:opacity-50 transition-colors"
+            className="flex items-center gap-1.5 rounded-md bg-primary px-3.5 py-2 text-body-sm font-medium text-on-primary transition-colors hover:bg-on-card disabled:opacity-50"
           >
-            <Zap size={14} /> {submitting ? "Starting…" : "Run Simulation"}
+            {submitting ? "Starting" : "Run simulation"}
           </button>
         </div>
       </header>
 
       {(store.error || catalogError) && (
-        <div className="flex items-center justify-between border-b border-failure/30 bg-failure/10 px-5 py-2 text-[12px] text-text-primary">
+        <div className="flex items-center justify-between border-b border-hairline bg-card px-5 py-2 text-body-sm text-on-card">
           <span>{store.error || catalogError}</span>
-          <button onClick={() => store.setError(null)} className="text-text-secondary hover:text-text-primary">Dismiss</button>
+          <button onClick={() => store.setError(null)} className="text-muted hover:text-on-card">Dismiss</button>
         </div>
       )}
 
       <div className="min-h-0 flex-1 overflow-y-auto xl:overflow-hidden">
         <div className="flex min-h-0 flex-col gap-3 p-3 xl:h-full xl:flex-row">
-          {/* Left: configuration */}
           <section className="panel h-[420px] shrink-0 overflow-hidden xl:h-full xl:w-[292px]">
             {store.scenarios.length ? (
               <ConfigPanel scenarios={store.scenarios} demos={store.demos} onRun={handleRun} isRunning={store.isRunning} />
@@ -177,7 +171,6 @@ export default function LabPage() {
             )}
           </section>
 
-          {/* Centre: execution graph */}
           <section className="panel flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
             <div className="min-h-[440px] flex-1">
               {activeStream ? (
@@ -188,28 +181,25 @@ export default function LabPage() {
                   onSelectNode={store.setSelectedNodeId}
                 />
               ) : (
-                <div className="flex h-full flex-col items-center justify-center p-8 text-center">
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-blue/30 bg-blue/10 shadow-glow">
-                    <Zap size={26} className="text-blue" />
-                  </div>
-                  <h2 className="mt-5 text-lg font-semibold text-text-primary">Ready to simulate</h2>
-                  <p className="mt-2 max-w-md text-[13px] leading-relaxed text-text-secondary">
-                    Choose a failure scenario on the left, tune its parameters, then run the simulation. The execution graph will
-                    build node by node from real backend SSE events.
+                <div className="flex h-full flex-col items-start justify-center px-10">
+                  <div className="mono text-label text-muted">Execution graph</div>
+                  <h2 className="mt-3 text-h2 text-on-card">Run an experiment to build the graph</h2>
+                  <p className="mt-3 max-w-md text-body-sm leading-relaxed text-secondary">
+                    Choose a failure scenario and seed on the left. Each backend SSE event adds a node and a numbered line
+                    to the event ledger below.
                   </p>
                   <button
                     onClick={handleRun}
                     disabled={!store.scenarios.length || submitting}
-                    className="mt-6 inline-flex items-center gap-2 rounded-lg bg-blue/15 border border-blue/40 px-4 py-2 text-[12.5px] font-medium text-text-primary hover:bg-blue/25 transition-colors"
+                    className="mt-6 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-body-sm font-medium text-on-primary transition-colors hover:bg-on-card disabled:opacity-50"
                   >
-                    <Play size={14} className="text-blue" /> Run default experiment
+                    <Play size={14} strokeWidth={1.5} /> Run default experiment
                   </button>
-                  <span className="mono mt-3 text-[10px] text-text-secondary/70">Deterministic simulation · no foundation model API</span>
                 </div>
               )}
             </div>
             {store.finished && (
-              <div className="border-t border-border/70 p-3">
+              <div className="border-t border-hairline p-3">
                 <OutcomeBanner
                   outcome={store.simulation?.outcome ?? null}
                   metrics={store.simulation?.metrics ?? {}}
@@ -219,13 +209,11 @@ export default function LabPage() {
             )}
           </section>
 
-          {/* Right: inspector */}
           <section className="panel h-[420px] shrink-0 overflow-hidden xl:h-full xl:w-[312px]">
             <NodeInspector node={selectedNode} events={store.events} />
           </section>
         </div>
 
-        {/* Bottom: event timeline */}
         <div className="px-3 pb-3 xl:h-[250px]">
           <div className="panel h-[260px] overflow-hidden xl:h-full">
             <EventTimeline events={store.events} onSelectNode={store.setSelectedNodeId} />

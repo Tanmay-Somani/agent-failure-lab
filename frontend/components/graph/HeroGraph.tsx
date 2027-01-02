@@ -30,9 +30,10 @@ const FRAMES: NodeStatus[][] = [
 function HeroInner() {
   const [frame, setFrame] = useState(0);
   useEffect(() => {
-    const timer = setInterval(() => setFrame((f) => (f + 1) % FRAMES.length), 1150);
-    return () => clearInterval(timer);
-  }, []);
+    if (frame >= FRAMES.length - 1) return;
+    const timer = setTimeout(() => setFrame((f) => f + 1), 900);
+    return () => clearTimeout(timer);
+  }, [frame]);
 
   const statuses = FRAMES[frame];
   const nodes: LabNode[] = useMemo(
@@ -70,11 +71,11 @@ function HeroInner() {
           source: s.parent!,
           target: s.id,
           type: "smoothstep",
-          animated: active,
+          animated: status === "running",
           style: {
-            stroke: active ? statusColor(status) : "#263447",
-            strokeWidth: status === "running" ? 2.4 : 1.6,
-            opacity: active ? 0.9 : 0.5,
+            stroke: active ? statusColor(status) : "#262F3D",
+            strokeWidth: status === "running" ? 2.2 : 1.5,
+            opacity: active ? 0.9 : 0.6,
           },
         };
       }),
@@ -97,31 +98,23 @@ function HeroInner() {
       elementsSelectable={false}
       proOptions={{ hideAttribution: true }}
     >
-      <Background variant={BackgroundVariant.Dots} gap={24} size={1} color="#202B3A" />
+      <Background variant={BackgroundVariant.Dots} gap={24} size={1} color="#262F3D" />
     </ReactFlow>
   );
 }
 
 export function HeroGraph() {
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-card/70 shadow-[0_28px_80px_rgba(0,0,0,0.5)]">
-      <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-failure/80" />
-          <span className="h-2 w-2 rounded-full bg-warning/80" />
-          <span className="h-2 w-2 rounded-full bg-success/80" />
-          <span className="mono ml-2 text-[10px] uppercase tracking-[0.14em] text-text-secondary">
-            Sample execution preview · tool_failure
-          </span>
-        </div>
-        <span className="mono text-[10px] text-text-secondary">deterministic engine</span>
+    <div className="overflow-hidden rounded-xl border border-hairline bg-card">
+      <div className="flex items-center justify-between border-b border-hairline px-4 py-2.5">
+        <span className="mono text-label text-secondary">Sample execution · tool failure</span>
+        <span className="mono text-label text-muted">Deterministic engine</span>
       </div>
       <div className="h-[320px] w-full sm:h-[360px]">
         <ReactFlowProvider>
           <HeroInner />
         </ReactFlowProvider>
       </div>
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-card/90 to-transparent" />
     </div>
   );
 }
