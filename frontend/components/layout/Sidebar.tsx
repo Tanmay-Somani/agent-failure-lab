@@ -88,7 +88,6 @@ export function Sidebar({
             {health.online ? `SQLite · v${health.version}` : health.message ?? "API unreachable"}
           </div>
         </div>
-        <div className="mono mt-3 px-1 text-label text-muted">Deterministic engine · no LLM API</div>
       </div>
     </div>
   );

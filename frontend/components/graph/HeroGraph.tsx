@@ -108,7 +108,6 @@ export function HeroGraph() {
     <div className="overflow-hidden rounded-xl border border-hairline bg-card">
       <div className="flex items-center justify-between border-b border-hairline px-4 py-2.5">
         <span className="mono text-label text-secondary">Sample execution · tool failure</span>
-        <span className="mono text-label text-muted">Deterministic engine</span>
       </div>
       <div className="h-[320px] w-full sm:h-[360px]">
         <ReactFlowProvider>

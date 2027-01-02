@@ -46,7 +46,7 @@ const STAGES = [
   {
     step: "02",
     title: "Execute and observe the agent",
-    text: "The deterministic Python engine streams structured events over SSE as the execution graph evolves",
+    text: "Watch the execution graph evolve as each step is recorded.",
   },
   {
     step: "03",
@@ -103,11 +103,6 @@ export default function LandingPage() {
               >
                 Methodology
               </Link>
-            </div>
-            <div className="mono mt-8 flex flex-wrap gap-x-5 gap-y-2 text-label text-muted">
-              <span>Python engine</span>
-              <span>SSE events</span>
-              <span>No LLM API calls</span>
             </div>
           </motion.div>
 
